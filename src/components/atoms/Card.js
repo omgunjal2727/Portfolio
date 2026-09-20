@@ -2,7 +2,6 @@ import React from "react";
 import { useLanguage } from "../../contexts/LanguageContext";
 import data, { getText } from "../../data";
 
-// Helper function to detect if file is a video
 const isVideoFile = (url) => {
   if (!url) return false;
   const videoExtensions = ['.webm', '.mp4', '.mov', '.avi'];
@@ -14,10 +13,8 @@ const Card = ({id, heading, paragraph, imgUrl, projectLink, setOpenModal, setId,
   const isVideo = isVideoFile(imgUrl);
   
   return (
-   
     <div className="card">
       {isVideo ? (
-        // Video background
         <div className="background-video">
           <video
             className="background-video-element"
@@ -26,13 +23,11 @@ const Card = ({id, heading, paragraph, imgUrl, projectLink, setOpenModal, setId,
             muted
             loop
             playsInline
-            loading="lazy"
-            preload="metadata"
+            preload="none" // Only loads when scrolled to
           />
           <div className="video-overlay" />
         </div>
       ) : (
-        // Image background
         <div 
           className="background-image"
           style={{
@@ -45,18 +40,18 @@ const Card = ({id, heading, paragraph, imgUrl, projectLink, setOpenModal, setId,
         <p className="text" dangerouslySetInnerHTML={{ __html: paragraph }}></p>
 
         <button 
-          onClick= {()=>{
+          onClick={() => {
             setOpenModal(true);
             setId(id);
           }}
-          type="button" className="btn"> {getText(data.buttons.explore, language)}
+          type="button" 
+          className="btn"
+        > 
+          {getText(data.buttons.explore, language)}
         </button>
-        
       </div>
-      
     </div>
-    
-  )
-}
+  );
+};
 
-export default Card
+export default Card;

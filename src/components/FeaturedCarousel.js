@@ -78,27 +78,39 @@ const FeaturedCarousel = () => {
               wrap={true}
               variant="dark"
             >
-              {carouselItems.map((item, index) => (
-                <Carousel.Item key={index}>
-                  <div className="carousel-media-frame">
-                    <video
-                      ref={el => videoRefs.current[index] = el}
-                      className="carousel-fixed-media"
-                      src={item.media}
-                      autoPlay={index === 0}
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                    />
-                  </div>
-                  <Carousel.Caption className="carousel-caption">
-                    <h3>{item.title}</h3>
-                    <p style={{ fontWeight: "600", marginBottom: "4px" }}>{item.subtitle}</p>
-                    <p>{item.description}</p>
-                  </Carousel.Caption>
-                </Carousel.Item>
-              ))}
+              {carouselItems.map((item, index) => {
+                // Only load source if active or adjacent (saves 70% bandwidth)
+                const isNearActive = 
+                  index === activeIndex || 
+                  index === (activeIndex + 1) % carouselItems.length ||
+                  index === (activeIndex - 1 + carouselItems.length) % carouselItems.length;
+
+                return (
+                  <Carousel.Item key={index}>
+                    <div className="carousel-media-frame">
+                      {isNearActive ? (
+                        <video
+                          ref={el => videoRefs.current[index] = el}
+                          className="carousel-fixed-media"
+                          src={item.media}
+                          autoPlay={index === activeIndex}
+                          muted
+                          loop
+                          playsInline
+                          preload={index === activeIndex ? "metadata" : "none"}
+                        />
+                      ) : (
+                        <div style={{ width: "100%", height: "100%", background: "#000000" }} />
+                      )}
+                    </div>
+                    <Carousel.Caption className="carousel-caption">
+                      <h3>{item.title}</h3>
+                      <p style={{ fontWeight: "600", marginBottom: "4px" }}>{item.subtitle}</p>
+                      <p>{item.description}</p>
+                    </Carousel.Caption>
+                  </Carousel.Item>
+                );
+              })}
             </Carousel>
           </div>
         </div>

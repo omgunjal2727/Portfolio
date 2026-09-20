@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useState, useEffect, useRef } from "react"
 import { navigate } from "gatsby"
 import Fade from "./animations/Fade"
 import { useLanguage } from "../contexts/LanguageContext"
@@ -18,6 +18,64 @@ import robocon2023Hero from "../images/featuredProjects/DD ROBOCON 2023/robocon2
 const isVideoFile = (url) => {
   if (!url) return false;
   return ['.mp4', '.webm', '.mov'].some(ext => url.toLowerCase().endsWith(ext));
+};
+
+// Lazy Video Card Component
+const LazyCardMedia = ({ mediaSource, isVideo, title }) => {
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px" } // Starts loading 250px before scrolling into view
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="card-visual-frame" ref={containerRef}>
+      {mediaSource ? (
+        isVideo ? (
+          shouldLoad ? (
+            <video
+              src={mediaSource}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+          ) : (
+            <div style={{ width: "100%", height: "100%", background: "#0d0e12" }} />
+          )
+        ) : (
+          <img 
+            src={mediaSource} 
+            alt={title} 
+            loading="lazy" 
+          />
+        )
+      ) : (
+        <div className="schematic-canvas-placeholder">
+          <span className="crosshair top-left">+</span>
+          <span className="crosshair top-right">+</span>
+          <span className="crosshair bottom-left">+</span>
+          <span className="crosshair bottom-right">+</span>
+        </div>
+      )}
+    </div>
+  );
 };
 
 const FeaturedProjectsGrid = () => {
@@ -75,40 +133,14 @@ const FeaturedProjectsGrid = () => {
                     <span className="card-arrow">↗</span>
                   </div>
 
-                  {/* Visual Artwork / Video / Photo Canvas */}
-                  <div className="card-visual-frame">
-                    {mediaSource ? (
-                      isVideo ? (
-                        <video
-                          src={mediaSource}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="metadata"
-                        />
-                      ) : (
-                        <img 
-                          src={mediaSource} 
-                          alt={getText(project.title, language)} 
-                          loading="lazy" 
-                        />
-                      )
-                    ) : (
-                      <div className="schematic-canvas-placeholder">
-                        <span className="crosshair top-left">+</span>
-                        <span className="crosshair top-right">+</span>
-                        <span className="crosshair bottom-left">+</span>
-                        <span className="crosshair bottom-right">+</span>
-                        <div className="canvas-label">
-                          <span className="brand-code">{project.id.toUpperCase()}</span>
-                          <span className="brand-sub">PROJECT EXHIBIT // {projectNumber}</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
+                  {/* Lazy-loaded Visual Artwork */}
+                  <LazyCardMedia
+                    mediaSource={mediaSource}
+                    isVideo={isVideo}
+                    title={getText(project.title, language)}
+                  />
 
-                  {/* Clean Editorial Content */}
+                  {/* Editorial Content */}
                   <div className="card-content-area">
                     <h3 className="project-title">{getText(project.title, language)}</h3>
                     <h4 className="project-subtitle">{getText(project.subtitle, language)}</h4>
