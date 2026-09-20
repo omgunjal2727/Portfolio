@@ -125,10 +125,10 @@ const siteData = {
       slug: "/work/maniwhere",
       mediaKey: "maniwhereVid",
       isVideo: true,
-      title: "Maniwhere: Sim2Real View-Invariant Manipulation",
-      subtitle: "Low-Torque Sim2Real Transfer via MuJoCo & ADR | RRC, IIIT Hyderabad",
-      summary: "Constructed high-fidelity MuJoCo contact physics with heavy Automatic Domain Randomization (ADR), overcoming the continuous torque limits of low-cost LEAP hands in the real world.",
-      tags: ["MuJoCo", "PPO", "ROS 2", "Domain Randomization", "LEAP Hand"]
+      title: "Maniwhere:  View-Invariant Manipulation Implemented Learning to Manipulate Anywhere",
+      subtitle: "View Invariance using Depth for manipulation | RRC, IIIT Hyderabad",
+      summary: "A Visual Generalizable Framework For Reinforcement Learning which uses Mujoco to understand the progress of the current view invariance field. which was also used as baseline for anyviewdex.",
+      tags: ["MuJoCo", "PPO", "View invariance", "Domain Randomization", "LEAP Hand"]
     },
     {
       id: "dextrah",
