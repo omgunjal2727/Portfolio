@@ -12,8 +12,8 @@ const ResumeContent = () => {
   
   // Resume PDF URLs - can be configured for different languages
   const resumeUrls = {
-    en: "https://drive.google.com/file/d/16YdF8Guz4zpwK7Sjg-Wp_wUsxpjUU65T/preview",
-    zh: "https://drive.google.com/file/d/16YdF8Guz4zpwK7Sjg-Wp_wUsxpjUU65T/preview" // Same for now, can be updated later
+    en: "https://drive.google.com/file/d/118HZQEV5tukGKxYPjuZQe5IjaHMzeigE/preview",
+    zh: "https://drive.google.com/file/d/118HZQEV5tukGKxYPjuZQe5IjaHMzeigE/preview" // Same for now, can be updated later
   };
   
   const resumeUrl = resumeUrls[language] || resumeUrls.en;

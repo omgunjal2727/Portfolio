@@ -55,8 +55,8 @@ const Navbar = () => {
             <button onClick={() => scrollToSection('memories')} type="button">
               {getText(data.nav.memories, language)}
             </button>
-            <button onClick={() => scrollToSection('about')} type="button">
-              {getText(data.nav.about, language)}
+            <button onClick={() => scrollToSection('skills')} type="button">
+              {getText(data.nav.skills, language)}
             </button>
             <button onClick={() => scrollToSection('contact')} type="button">
               {getText(data.nav.contact, language)}

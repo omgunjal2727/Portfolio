@@ -10,8 +10,11 @@ const Header = () => {
   const [isLandscape, setIsLandscape] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
+
     if (typeof window !== 'undefined') {
       const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -48,6 +51,8 @@ const Header = () => {
   // 15-20% Transparent Black Overlay Gradient
   const darkOverlayGradient = "linear-gradient(rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.45))";
 
+  const defaultRoleText = language === 'zh' ? "机器人工程师" : "Robotics Engineer";
+
   if (isIOS) {
     return (
       <div className="section" id="home">
@@ -69,21 +74,28 @@ const Header = () => {
 
               <Fade bottom>
                 <div className="heading-wrapper">
-                  <h1>
+                  <h1 suppressHydrationWarning={true}>
                     {getText({ en: "I am a", zh: "我是一名" }, language)}{" "}
-                    <span style={{ color: "#ff4d4d", fontWeight: "bold" }}>
-                      <Typewriter
-                        loop
-                        cursor
-                        cursorStyle="_"
-                        typeSpeed={70}
-                        deleteSpeed={50}
-                        delaySpeed={1200}
-                        words={language === 'zh' ? 
-                          ["机器人工程师", "AI研究员", "仿真开发员", "嵌入式工程师", "PCB设计师", "ROS 2专家"] :
-                          ["Robotics Engineer", "AI Researcher", "Simulation Engineer", "Embedded Systems Dev", "PCB Designer", "ROS 2 Developer"]
-                        }
-                      />
+                    <span 
+                      style={{ color: "#ff4d4d", fontWeight: "bold" }}
+                      suppressHydrationWarning={true}
+                    >
+                      {isMounted ? (
+                        <Typewriter
+                          loop
+                          cursor
+                          cursorStyle="_"
+                          typeSpeed={70}
+                          deleteSpeed={50}
+                          delaySpeed={1200}
+                          words={language === 'zh' ? 
+                            ["机器人工程师", "AI研究员", "仿真开发员", "嵌入式工程师", "PCB设计师", "ROS 2专家"] :
+                            ["Robotics Engineer", "AI Researcher", "Simulation Engineer", "Embedded Systems Dev", "PCB Designer", "ROS 2 Developer"]
+                          }
+                        />
+                      ) : (
+                        defaultRoleText
+                      )}
                     </span>
                   </h1>
                 </div>
@@ -127,21 +139,28 @@ const Header = () => {
 
           <Fade bottom>
             <div className="heading-wrapper">
-              <h1>
+              <h1 suppressHydrationWarning={true}>
                 {getText({ en: "I am a", zh: "我是一名" }, language)}{" "}
-                <span style={{ color: "#ff4d4d", fontWeight: "bold" }}>
-                  <Typewriter
-                    loop
-                    cursor
-                    cursorStyle="_"
-                    typeSpeed={70}
-                    deleteSpeed={50}
-                    delaySpeed={1200}
-                    words={language === 'zh' ? 
-                      ["机器人工程师", "AI研究员", "仿真开发员", "嵌入式工程师", "PCB设计师", "ROS 2专家"] :
-                      ["Robotics Engineer", "AI Researcher", "Simulation Engineer", "Embedded Systems Dev", "PCB Designer", "ROS 2 Developer"]
-                    }
-                  />
+                <span 
+                  style={{ color: "#ff4d4d", fontWeight: "bold" }}
+                  suppressHydrationWarning={true}
+                >
+                  {isMounted ? (
+                    <Typewriter
+                      loop
+                      cursor
+                      cursorStyle="_"
+                      typeSpeed={70}
+                      deleteSpeed={50}
+                      delaySpeed={1200}
+                      words={language === 'zh' ? 
+                        ["机器人工程师", "AI研究员", "仿真开发员", "嵌入式工程师", "PCB设计师", "ROS 2专家"] :
+                        ["Robotics Engineer", "AI Researcher", "Simulation Engineer", "Embedded Systems Dev", "PCB Designer", "ROS 2 Developer"]
+                      }
+                    />
+                  ) : (
+                    defaultRoleText
+                  )}
                 </span>
               </h1>
             </div>

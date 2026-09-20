@@ -5,10 +5,25 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end !important;
-  padding-bottom: 3vh !important;
+  padding-bottom: 4vh !important;
   margin-top: 0 !important;
   position: relative;
   overflow: hidden;
+
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: scroll;
+
+  /* Parallax fixed background for desktop only; avoids iOS Safari bugs natively */
+  @media (hover: hover) and (min-width: 1024px) {
+    background-attachment: fixed;
+    background-position: center;
+  }
+
+  @media (max-width: 768px) {
+    background-position: 70% center;
+  }
 
   /* 20% Transparent Black Overlay Gradient */
   &::before {
@@ -23,27 +38,14 @@
     pointer-events: none;
   }
 
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-attachment: scroll;
-  
-  &.desktop {
-    background-attachment: fixed !important;
-    background-size: cover;
-    background-position: center;
-  }
-  
-  &.mobile {
-    background-attachment: scroll;
-    background-size: cover;
-    background-position: 70% center;
-  }
-
-  /* Elevate text above background overlay */
-  .content-wrapper, h2, .heading-wrapper, p, a {
+  /* Uniform content container */
+  .content-wrapper {
     position: relative;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
   }
 
   /* "Hi, I am Om Sanjay Gunjal" Heading */
@@ -55,7 +57,6 @@
     font-weight: 700;
     color: #ffffff;
     
-    /* OUTER-ONLY Black Border (Paints stroke BEHIND the white fill) */
     paint-order: stroke fill;
     -webkit-text-stroke: 3px #000000;
     text-shadow: 0 4px 14px rgba(0, 0, 0, 0.9);
@@ -76,7 +77,6 @@
       line-height: 1.3;
       color: #ffffff;
       
-      /* OUTER-ONLY Black Border */
       paint-order: stroke fill;
       -webkit-text-stroke: 2.5px #000000;
       text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
@@ -97,7 +97,6 @@
     margin-top: 1.2vh;
     color: #ffffff;
     
-    /* OUTER-ONLY Black Border for Paragraph */
     paint-order: stroke fill;
     -webkit-text-stroke: 1.8px #000000;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
@@ -107,16 +106,5 @@
       width: 85%;
       -webkit-text-stroke: 1.2px #000000;
     }
-  }
-
-  .ios-background {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    background-size: cover;
-    background-position: 70% center;
   }
 }

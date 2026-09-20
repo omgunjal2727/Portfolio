@@ -12,7 +12,6 @@ import AchievementsGrid from "../components/AchievementsGrid"
 import Experience from "../components/Experience"
 import Memories from "../components/Memories"
 import Skills from "../components/skills"
-import About from "../components/about"
 import Footer from "../components/Footer"
 
 const IndexPage = () => (
@@ -40,10 +39,7 @@ const IndexPage = () => (
     {/* 7. Technical Skills */}
     <Skills />
 
-    {/* 8. About Me (Directly above Footer) */}
-    <About />
-    
-    {/* 9. Contact / Footer */}
+    {/* 8. Contact / Footer */}
     <Footer />
   </Layout>
 )

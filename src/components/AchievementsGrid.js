@@ -3,12 +3,11 @@ import Fade from "./animations/Fade"
 import { useLanguage } from "../contexts/LanguageContext"
 import data, { getText } from "../data"
 import "../styles/achievements.scss"
-
 // Clean Media Imports
 import patentImg from "../images/publications/patentt.jpeg"
 import robocon24Img from "../images/publications/robocon24.jpeg"
 import indiaSkillsImg from "../images/publications/IndiaSkills1.jpeg"
-import adrTrainVideo from "../images/nvidia/h1_Train.mp4"
+import adrTrainVideo from "../images/publications/eYantraa.jpg"
 import fplProjectImg from "../images/publications/fpl.jpg"
 
 const isVideoFile = (url) => {

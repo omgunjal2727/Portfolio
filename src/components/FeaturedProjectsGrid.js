@@ -1,17 +1,41 @@
 import React from "react"
-import { withPrefix } from "gatsby"
+import { navigate } from "gatsby"
 import Fade from "./animations/Fade"
 import { useLanguage } from "../contexts/LanguageContext"
 import data, { getText } from "../data"
 import "../styles/featuredGrid.scss"
 
+// Media imports for the 8 cards
+import anyviewDexVid from "../images/featuredProjects/AnyviewDex/anyviewdex.mp4"
+import sparseEstVid from "../images/featuredProjects/Sparse Contact Estimation/sparseestimation.mp4"
+import maniwhereVid from "../images/featuredProjects/Maniwhere View Invariant Manipulation/Maniwheree.mp4"
+import dextrahVid from "../images/featuredProjects/Dextrah-RGB on LeapHand Xarm Sim2Real/dextrah.mp4"
+import robocon2026Hero from "../images/featuredProjects/DD ROBOCON 2026/robocon2026siderun.mp4"
+import robocon2025Hero from "../images/featuredProjects/DD ROBOCON 2025/dunk.mp4"
+import robocon2024Hero from "../images/featuredProjects/DD ROBOCON 2024/robocon2024.mp4"
+import robocon2023Hero from "../images/featuredProjects/DD ROBOCON 2023/robocon2023.mp4"
+
+const isVideoFile = (url) => {
+  if (!url) return false;
+  return ['.mp4', '.webm', '.mov'].some(ext => url.toLowerCase().endsWith(ext));
+};
+
 const FeaturedProjectsGrid = () => {
   const { language } = useLanguage();
 
+  const mediaMap = {
+    anyviewDexVid,
+    sparseEstVid,
+    maniwhereVid,
+    dextrahVid,
+    robocon2026Vid: robocon2026Hero,
+    robocon2025Vid: robocon2025Hero,
+    robocon2024Vid: robocon2024Hero,
+    robocon2023Vid: robocon2023Hero
+  };
+
   const handleCardClick = (slug) => {
-    if (typeof window !== "undefined") {
-      window.location.href = withPrefix(slug);
-    }
+    navigate(slug);
   };
 
   return (
@@ -29,6 +53,8 @@ const FeaturedProjectsGrid = () => {
           <Fade bottom cascade distance="25px">
             {data.featuredProjectsGrid.map((project, index) => {
               const projectNumber = String(index + 1).padStart(2, "0");
+              const mediaSource = mediaMap[project.mediaKey];
+              const isVideo = isVideoFile(mediaSource);
 
               return (
                 <div
@@ -49,14 +75,25 @@ const FeaturedProjectsGrid = () => {
                     <span className="card-arrow">↗</span>
                   </div>
 
-                  {/* Visual Artwork / Photo Canvas */}
+                  {/* Visual Artwork / Video / Photo Canvas */}
                   <div className="card-visual-frame">
-                    {project.imageSrc ? (
-                      <img 
-                        src={project.imageSrc} 
-                        alt={getText(project.title, language)} 
-                        loading="lazy" 
-                      />
+                    {mediaSource ? (
+                      isVideo ? (
+                        <video
+                          src={mediaSource}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                        />
+                      ) : (
+                        <img 
+                          src={mediaSource} 
+                          alt={getText(project.title, language)} 
+                          loading="lazy" 
+                        />
+                      )
                     ) : (
                       <div className="schematic-canvas-placeholder">
                         <span className="crosshair top-left">+</span>
@@ -77,7 +114,7 @@ const FeaturedProjectsGrid = () => {
                     <h4 className="project-subtitle">{getText(project.subtitle, language)}</h4>
                     <p className="project-summary">{getText(project.summary, language)}</p>
 
-                    {/* Minimalist Slash-Separated Tech Stack */}
+                    {/* Tech Stack */}
                     <div className="project-tech-row">
                       {project.tags.map((tag, idx) => (
                         <React.Fragment key={idx}>

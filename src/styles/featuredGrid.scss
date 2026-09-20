@@ -53,8 +53,8 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.35s ease,
-                box-shadow 0.35s ease;
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
 
     &:hover {
       transform: translateY(-5px);
@@ -101,12 +101,15 @@
       border-radius: 8px;
       overflow: hidden;
       margin-bottom: 18px;
+      background: #000000;
 
-      img {
+      img,
+      video {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
+        background: #000000;
       }
 
       /* Blueprint / Drafting Canvas Placeholder */
@@ -129,10 +132,25 @@
           color: rgba(255, 255, 255, 0.22);
           line-height: 1;
 
-          &.top-left { top: 8px; left: 8px; }
-          &.top-right { top: 8px; right: 8px; }
-          &.bottom-left { bottom: 8px; left: 8px; }
-          &.bottom-right { bottom: 8px; right: 8px; }
+          &.top-left {
+            top: 8px;
+            left: 8px;
+          }
+
+          &.top-right {
+            top: 8px;
+            right: 8px;
+          }
+
+          &.bottom-left {
+            bottom: 8px;
+            left: 8px;
+          }
+
+          &.bottom-right {
+            bottom: 8px;
+            right: 8px;
+          }
         }
 
         .canvas-label {
