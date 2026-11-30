@@ -37,8 +37,8 @@ module.exports = {
     {
       resolve: `gatsby-plugin-gtag`,
       options: {
-        trackingId: process.env.GATSBY_GA_MEASUREMENT_ID || `GA-DEFAULT`,
-        head: false,
+        trackingId: `G-B7K0JENB00`,
+        head: true,
         anonymize: true,
       },
     },
