@@ -49,7 +49,7 @@ const siteData = {
 
   name: "Om Sanjay Gunjal",
 
-  headerParagraph: "I am a Robotics & AI Engineer passionate about GPU-accelerated simulation, sim-to-real policy transfer, dexterous manipulation, autonomous navigation, and embedded hardware design.",
+  headerParagraph: "I am a Robotics & AI Researcher passionate about embodied AI, robot learning, sim-to-real transfer, dexterous manipulation, and embedded hardware. I enjoy building policies and systems that move from simulation to real-world robots.",
 
   nav: {
     home: "Home",
